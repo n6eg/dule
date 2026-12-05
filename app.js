@@ -375,7 +375,7 @@ function initUI() {
   const copyBtn = document.getElementById('copy-sha');
   copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('CF3ACB84ABDE5A28AC847679F74C263D4F7E51E4FBE62998BDABD1A4101623E2');
+      await navigator.clipboard.writeText('B994D12EDA4CB886B508BBF674493AAA36A6137AA1909720889C86E9D3F9045D');
       copyBtn.textContent = I18N[lang].copied;
       setTimeout(() => { copyBtn.textContent = I18N[lang].copy_sha; }, 1800);
     } catch {}
