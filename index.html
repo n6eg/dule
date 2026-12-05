@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dule — Personal Desktop Cinema &amp; MPV Player for Windows</title>
-  <meta name="description" content="Dule for Windows: A sleek dark desktop cinema organizer, multi-profile watchlist manager, and hardware-accelerated MPV video player packaged in one .exe installer." />
+  <meta name="description" content="Dule for Windows: A cinema-grade dark desktop media organizer, auto-updating theater showcase, multi-profile watchlist app, and integrated MPV video player." />
   <link rel="icon" type="image/x-icon" href="assets/icon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Glass Topbar -->
+  <!-- Floating Glass Topbar -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
@@ -22,15 +22,14 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#preview" class="nav-link" data-i18n="nav_preview">Preview</a>
-        <a href="#catalog" class="nav-link" data-i18n="nav_catalog">Showcase</a>
+        <a href="#cinema" class="nav-link" data-i18n="nav_cinema">In Theaters</a>
+        <a href="#studio" class="nav-link" data-i18n="nav_studio">Interactive Studio</a>
         <a href="#how-to-use" class="nav-link" data-i18n="nav_howto">How to Use</a>
-        <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
         <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
       </nav>
 
       <div class="topbar-right">
-        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch Language">العربية</button>
+        <button id="lang-toggle" class="lang-btn" type="button">العربية</button>
         <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-sm btn-primary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="nav_dl">Download .exe</span>
@@ -40,199 +39,216 @@
   </header>
 
   <main id="top">
-    <!-- Full-Bleed Cinema Hero -->
-    <section class="hero-sec">
-      <div class="hero-backdrop-wrap" aria-hidden="true">
-        <div id="hero-bg-a" class="hero-backdrop-layer active"></div>
-        <div id="hero-bg-b" class="hero-backdrop-layer"></div>
+    <!-- Cinema Stage Hero (Above the Fold Split + Theater Switcher) -->
+    <section class="hero-stage">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <div id="hero-bg-a" class="hero-bg-layer active"></div>
+        <div id="hero-bg-b" class="hero-bg-layer"></div>
         <div class="hero-scrim"></div>
       </div>
 
-      <div class="container hero-content">
-        <div class="hero-pill">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero_pill">Windows 10 &amp; 11 (x64) • Official .exe Installer</span>
-        </div>
-
-        <h1 class="hero-title" data-i18n="hero_title">Your personal cinema, engineered for Windows.</h1>
-
-        <p class="hero-desc" data-i18n="hero_desc">
-          A sleek dark desktop app combining a rich visual library, isolated personal profiles, live subtitle customization, and a single-window MPV player — ready in one clean installer.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-lg btn-primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="cta_dl">Download Dule-Setup-1.1.0.exe</span>
-          </a>
-          <a href="#how-to-use" class="btn btn-lg btn-glass" data-i18n="cta_guide">
-            How to Use
-          </a>
-        </div>
-
-        <div class="hero-meta-bar">
-          <span><strong>Dule-Setup-1.1.0.exe</strong></span>
-          <span class="sep">•</span>
-          <span data-i18n="meta_size">139.5 MB Windows x64</span>
-          <span class="sep">•</span>
-          <span id="hero-now-showing">Backdrop: Avengers: Doomsday (2026)</span>
-        </div>
-
-        <div class="hero-dots" id="hero-dots" aria-label="Hero showcase slides"></div>
-      </div>
-    </section>
-
-    <!-- Interactive App Tour Preview -->
-    <section id="preview" class="section reveal">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow" data-i18n="tour_eyebrow">Interactive Tour</span>
-          <h2 class="sec-title" data-i18n="tour_title">Explore every screen before you install</h2>
-          <p class="sec-sub" data-i18n="tour_sub">Switch tabs below to inspect Dule's home showcase, Top 10 &amp; catalog, live subtitle studio, and isolated profiles.</p>
-        </div>
-
-        <div class="tour-tabs" role="tablist">
-          <button class="tour-tab active" data-tab="home" data-i18n="tab_home">Home &amp; Studios</button>
-          <button class="tour-tab" data-tab="catalog" data-i18n="tab_catalog">Top 10 &amp; Series</button>
-          <button class="tour-tab" data-tab="player" data-i18n="tab_player">MPV &amp; Subtitles</button>
-          <button class="tour-tab" data-tab="profiles" data-i18n="tab_profiles">Profiles &amp; Offline</button>
-        </div>
-
-        <div class="desktop-frame">
-          <div class="df-titlebar">
-            <div class="df-brand">
-              <img src="assets/avatar.jpg" alt="" />
-              <span>Dule</span>
+      <div class="container hero-stage-inner">
+        <div class="hero-grid">
+          <!-- Left Pitch & Primary .exe CTA -->
+          <div class="hero-left">
+            <div class="live-badge">
+              <span class="live-dot"></span>
+              <span id="spotlight-badge" data-i18n="spotlight_loading">Now In Theaters • Auto-Updated</span>
             </div>
-            <div class="df-search">🔍 Search any movie or TV series...</div>
-            <div class="df-winbtns" aria-hidden="true">
-              <span>─</span><span>□</span><span class="x">✕</span>
+
+            <h1 class="hero-title" data-i18n="hero_title">Your personal cinema, built for Windows.</h1>
+
+            <p class="hero-desc" data-i18n="hero_desc">
+              Explore movies hitting theaters, organize isolated personal watchlists, customize Arabic &amp; English subtitles in real time, and play inside one hardware-accelerated MPV window.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-lg btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="cta_dl">Download Dule-Setup-1.1.0.exe</span>
+              </a>
+              <a href="#how-to-use" class="btn btn-lg btn-glass" data-i18n="cta_guide">How to Use</a>
+            </div>
+
+            <div class="hero-specs">
+              <span class="spec-item"><strong>.exe</strong> 139.5 MB</span>
+              <span class="spec-dot">•</span>
+              <span class="spec-item" data-i18n="spec_win">Windows 10 / 11 (x64)</span>
+              <span class="spec-dot">•</span>
+              <span class="spec-item" data-i18n="spec_mpv">MPV + F11 Lock</span>
             </div>
           </div>
 
-          <div class="df-shell">
-            <aside class="df-sidebar" aria-hidden="true">
-              <div class="df-side-item active" title="Home">🏠</div>
-              <div class="df-side-item" title="Discover">🧭</div>
-              <div class="df-side-item" title="Movies">🎬</div>
-              <div class="df-side-item" title="TV Shows">📺</div>
-              <div class="df-side-item" title="Watchlist">🔖</div>
-              <div class="df-side-item" title="Downloads">⬇</div>
-              <div class="df-side-item df-side-bottom" title="Profile">D</div>
-            </aside>
+          <!-- Right Floating Desktop App Showcase (Live Synced with Selected Theater Movie) -->
+          <div class="hero-right">
+            <div class="app-preview-card" id="hero-app-card">
+              <div class="apc-chrome">
+                <div class="apc-logo">
+                  <img src="assets/avatar.jpg" alt="" />
+                  <span>Dule</span>
+                </div>
+                <div class="apc-search" data-i18n="apc_search">Search movies &amp; shows...</div>
+                <div class="apc-dots" aria-hidden="true"><span></span><span></span><span class="red"></span></div>
+              </div>
 
-            <div class="df-viewport" id="tour-viewport"></div>
+              <div class="apc-screen">
+                <aside class="apc-side" aria-hidden="true">
+                  <span class="as-i active">🏠</span>
+                  <span class="as-i">🧭</span>
+                  <span class="as-i">🎬</span>
+                  <span class="as-i">📺</span>
+                  <span class="as-i">🔖</span>
+                  <span class="as-av">D</span>
+                </aside>
+
+                <div class="apc-main">
+                  <div class="apc-hero" id="apc-hero">
+                    <div class="apc-hero-overlay"></div>
+                    <div class="apc-hero-body">
+                      <div class="apc-genres" id="apc-genres"></div>
+                      <h2 id="apc-title">Loading Theater Feature...</h2>
+                      <div class="apc-meta" id="apc-meta"></div>
+                      <div class="apc-btns">
+                        <span class="ab-w">▶ Play</span>
+                        <span class="ab-g">ⓘ Details</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="apc-studios">
+                    <span class="st-nx">NETFLIX</span>
+                    <span class="st-osn">OSN<b>+</b></span>
+                    <span class="st-dis">Disney<b>+</b></span>
+                    <span class="st-sh">SHAHID</span>
+                    <span class="st-hbo">HBO<b>max</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theater Selector Strip (Bottom of Hero Fold) -->
+        <div class="theater-strip-wrap">
+          <div class="strip-label">
+            <span data-i18n="strip_title">Now Playing in Theaters — Click to preview:</span>
+            <span id="cinema-sync-time" class="sync-tag"></span>
+          </div>
+          <div class="theater-strip" id="theater-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Auto-Updating Cinema Grid -->
+    <section id="cinema" class="section reveal">
+      <div class="container">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-eyebrow" data-i18n="cin_eyebrow">Live Theater Radar</span>
+            <h2 class="sec-title" data-i18n="cin_title">New Cinema Releases</h2>
+          </div>
+
+          <div class="seg-pills" role="tablist">
+            <button class="seg-pill active" data-feed="now_playing" data-i18n="feed_now">In Theaters Now</button>
+            <button class="seg-pill" data-feed="upcoming" data-i18n="feed_up">Coming Soon</button>
+            <button class="seg-pill" data-feed="box_office" data-i18n="feed_box">Live Box Office</button>
+          </div>
+        </div>
+
+        <div class="poster-grid" id="cinema-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Studio Tour (Live Subtitle Customizer + Profiles) -->
+    <section id="studio" class="section reveal">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="sec-eyebrow" data-i18n="stu_eyebrow">Built-In Capabilities</span>
+          <h2 class="sec-title" data-i18n="stu_title">Try the Subtitle Studio right here</h2>
+          <p class="sec-sub" data-i18n="stu_sub">Preview how Dule's integrated MPV player renders real-time Arabic &amp; English subtitles inside a single locked window.</p>
+        </div>
+
+        <div class="studio-split">
+          <div class="studio-player" id="studio-player-bg">
+            <div class="sp-overlay"></div>
+            <div class="sp-top">
+              <span class="sp-title" id="sp-movie-title">Cinema Preview • 1080p</span>
+              <span class="sp-f11">⛶ F11 Locked</span>
+            </div>
+            <div class="sp-sub-box">
+              <span id="sp-sub-text">لو سمحتم، هلا قمتم بتعليق من فضلكم؟</span>
+            </div>
+            <div class="sp-bar">
+              <span>▶ 00:34:12 / 02:18:00</span>
+              <span>CC • Audio • 100%</span>
+            </div>
+          </div>
+
+          <div class="studio-controls">
+            <h3 data-i18n="cc_panel_title">Subtitles Live Controls</h3>
+            <p class="cc-hint" data-i18n="cc_panel_sub">Move the sliders to test real-time rendering:</p>
+
+            <label class="ctrl-row">
+              <span data-i18n="cc_lang">Preview Language</span>
+              <select id="cc-lang-select" class="ctrl-select">
+                <option value="ar">العربية (RTL)</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+
+            <label class="ctrl-row">
+              <span><span data-i18n="cc_size">Font Size</span>: <strong id="cc-size-val">22px</strong></span>
+              <input id="cc-size-range" type="range" min="14" max="34" value="22" />
+            </label>
+
+            <label class="ctrl-row">
+              <span><span data-i18n="cc_bg">Box Opacity</span>: <strong id="cc-bg-val">75%</strong></span>
+              <input id="cc-bg-range" type="range" min="0" max="95" value="75" />
+            </label>
+
+            <div class="shortcuts-mini">
+              <div class="sm-head" data-i18n="kb_title">Player Shortcuts</div>
+              <div class="sm-grid">
+                <div><kbd>F11</kbd> <span data-i18n="k_f11">Lock Fullscreen</span></div>
+                <div><kbd>Space</kbd> <span data-i18n="k_space">Play / Pause</span></div>
+                <div><kbd>← / →</kbd> <span data-i18n="k_seek">Seek ±5s</span></div>
+                <div><kbd>↑ / ↓</kbd> <span data-i18n="k_vol">Volume</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Smooth Dual-Row Cinema Marquee -->
-    <section id="catalog" class="section marquee-sec reveal">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow" data-i18n="cat_eyebrow">Rich Visual Catalog</span>
-          <h2 class="sec-title" data-i18n="cat_title">Movies, Series &amp; Collections at a glance</h2>
-          <p class="sec-sub" data-i18n="cat_sub">Clean widescreen 16:9 cards, poster grids, studio hubs, and instant detail pages.</p>
-        </div>
-      </div>
-
-      <div class="marquee-wrap">
-        <div class="marquee-track track-left" id="marquee-wides"></div>
-      </div>
-      <div class="marquee-wrap" style="margin-top:16px;">
-        <div class="marquee-track track-right" id="marquee-posters"></div>
-      </div>
-    </section>
-
-    <!-- How To Use Section -->
+    <!-- How to Use Section -->
     <section id="how-to-use" class="section reveal">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow" data-i18n="how_eyebrow">Step-by-Step Guide</span>
-          <h2 class="sec-title" data-i18n="how_title">How to get started with Dule</h2>
-          <p class="sec-sub" data-i18n="how_sub">Up and running in less than a minute — zero extra setup or runtimes required.</p>
+        <div class="sec-head center">
+          <span class="sec-eyebrow" data-i18n="how_eyebrow">Step-by-Step Walkthrough</span>
+          <h2 class="sec-title" data-i18n="how_title">How to use Dule in 4 steps</h2>
+          <p class="sec-sub" data-i18n="how_sub">Everything is bundled inside one Windows installer — zero extra runtime needed.</p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-num">01</div>
-            <h3 data-i18n="s1_t">Download &amp; Install (.exe)</h3>
-            <p data-i18n="s1_d">Click the download button to get <code>Dule-Setup-1.1.0.exe</code>, run the setup wizard, and open Dule directly from your Desktop shortcut.</p>
+            <h3 data-i18n="s1_t">Install Dule (.exe)</h3>
+            <p data-i18n="s1_d">Download <code>Dule-Setup-1.1.0.exe</code> and run it. If SmartScreen shows, click More info → Run anyway. Launch from your Desktop icon.</p>
           </article>
-
           <article class="step-card">
             <div class="step-num">02</div>
-            <h3 data-i18n="s2_t">Create or Switch Profile</h3>
-            <p data-i18n="s2_d">Click the profile pill at the bottom-left of the sidebar to create separate profiles with independent watchlists and history.</p>
+            <h3 data-i18n="s2_t">Create Your Profile</h3>
+            <p data-i18n="s2_d">Click your avatar in the bottom-left sidebar to add isolated profiles, each keeping its own history, favorites, and accent color.</p>
           </article>
-
           <article class="step-card">
             <div class="step-num">03</div>
-            <h3 data-i18n="s3_t">Pick a Title or Local File</h3>
-            <p data-i18n="s3_d">Browse categories or search any title, then play from your configured addons, custom media URLs, or saved offline files.</p>
+            <h3 data-i18n="s3_t">Browse or Load Media</h3>
+            <p data-i18n="s3_d">Search any movie or series, open its full detail page, or play offline videos saved inside <code>Desktop\Dule Downloads</code>.</p>
           </article>
-
           <article class="step-card">
             <div class="step-num">04</div>
-            <h3 data-i18n="s4_t">Customize Subtitles &amp; F11</h3>
-            <p data-i18n="s4_d">Open the CC studio card during playback to adjust subtitle size, offset, and style live, and press <strong>F11</strong> to lock fullscreen.</p>
-          </article>
-        </div>
-
-        <div class="shortcuts-panel">
-          <div class="shortcuts-info">
-            <h3 data-i18n="kb_title">Built-in Player Shortcuts</h3>
-            <p data-i18n="kb_sub">Instant keyboard control inside the embedded MPV player window.</p>
-          </div>
-          <div class="keys-list">
-            <div class="key-chip"><kbd>F11</kbd> <span data-i18n="k_f11">Toggle Fullscreen Lock</span></div>
-            <div class="key-chip"><kbd>Space</kbd> <span data-i18n="k_space">Play / Pause</span></div>
-            <div class="key-chip"><kbd>←</kbd><kbd>→</kbd> <span data-i18n="k_seek">Seek ±5s</span></div>
-            <div class="key-chip"><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="k_vol">Volume</span></div>
-            <div class="key-chip"><kbd>M</kbd> <span data-i18n="k_mute">Mute Audio</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bento Features Section -->
-    <section id="features" class="section reveal">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-eyebrow" data-i18n="feat_eyebrow">Core Architecture</span>
-          <h2 class="sec-title" data-i18n="feat_title">Everything crafted for speed and clarity</h2>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-wide">
-            <div class="bento-badge">MPV + WinHost</div>
-            <h3 data-i18n="b1_t">Single-Window Embedded Video Player</h3>
-            <p data-i18n="b1_d">Video renders natively inside the Dule desktop window with smooth D3D11 playback, custom rounded region cutouts for floating panels, and zero duplicate popup windows.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-badge">CC Studio</div>
-            <h3 data-i18n="b2_t">Live Subtitle Styling</h3>
-            <p data-i18n="b2_d">Adjust Arabic/English subtitle font size, opacity, shadow, position, and sync delay in real time.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-badge">Multi-User</div>
-            <h3 data-i18n="b3_t">Isolated Profiles</h3>
-            <p data-i18n="b3_d">Keep each person's Continue Watching row, favorites, accent theme, and playback history separate.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="bento-badge">Offline Ready</div>
-            <h3 data-i18n="b4_t">Desktop Media Folder</h3>
-            <p data-i18n="b4_d">Manage saved videos automatically inside Desktop\Dule Downloads and play them anytime offline.</p>
-          </article>
-
-          <article class="bento-card bento-wide">
-            <div class="bento-badge">OLED Dark</div>
-            <h3 data-i18n="b5_t">Lightweight, Zero-Lag Interface</h3>
-            <p data-i18n="b5_d">Non-blocking home loading, collapsible sidebar, smooth scrolling carousels, and optional Discord Rich Presence status.</p>
+            <h3 data-i18n="s4_t">Customize &amp; Press F11</h3>
+            <p data-i18n="s4_d">Tune Arabic/English subtitles live from the CC button and press <strong>F11</strong> to lock cinema fullscreen without accidental exits.</p>
           </article>
         </div>
       </div>
@@ -240,60 +256,72 @@
 
     <!-- FAQ Section -->
     <section id="faq" class="section reveal">
-      <div class="container faq-container">
-        <div class="sec-head">
+      <div class="container faq-wrap">
+        <div class="sec-head center">
           <span class="sec-eyebrow">FAQ</span>
           <h2 class="sec-title" data-i18n="faq_title">Frequently Asked Questions</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary data-i18n="q1_t">What file do I download to install Dule?</summary>
-            <p data-i18n="q1_d">Only one Windows installer is needed: <code>Dule-Setup-1.1.0.exe</code> (139.5 MB). It bundles everything Dule needs and sets up your Desktop shortcut automatically.</p>
+            <summary data-i18n="q1_t">How does the website stay updated with new cinema movies?</summary>
+            <p data-i18n="q1_d">The hero spotlight and cinema cards combine curated Now Playing / Upcoming theatrical data sorted automatically by release date with live Box Office feeds directly on load.</p>
           </details>
-
           <details class="faq-item">
-            <summary data-i18n="q2_t">What if Windows Defender SmartScreen shows a prompt?</summary>
-            <p data-i18n="q2_d">Because independent open/personal builds don't carry a paid commercial certificate, click <strong>More info</strong> and then <strong>Run anyway</strong>, or verify the SHA-256 hash shown below.</p>
+            <summary data-i18n="q2_t">What file is hosted for download?</summary>
+            <p data-i18n="q2_d">Only the official Windows 64-bit installer: <code>Dule-Setup-1.1.0.exe</code> (139.5 MB), served directly over HTTPS via GitHub Releases.</p>
           </details>
-
           <details class="faq-item">
-            <summary data-i18n="q3_t">How does F11 fullscreen work?</summary>
-            <p data-i18n="q3_d">Pressing <code>F11</code> locks fullscreen mode so closing floating subtitle/source panels won't accidentally exit fullscreen. Press <code>F11</code> again whenever you want to return to windowed mode.</p>
+            <summary data-i18n="q3_t">What if Windows SmartScreen warns on first launch?</summary>
+            <p data-i18n="q3_d">Click <strong>More info</strong> then <strong>Run anyway</strong>, or verify the exact SHA-256 checksum listed in the download card below.</p>
           </details>
-
           <details class="faq-item">
-            <summary data-i18n="q4_t">Does updating overwrite my watch history or profiles?</summary>
-            <p data-i18n="q4_d">No. Running the new installer updates the app binaries cleanly while preserving all your profiles, watchlists, settings, and downloaded files.</p>
+            <summary data-i18n="q4_t">Are existing profiles preserved when updating?</summary>
+            <p data-i18n="q4_d">Yes. Running the installer updates the application executable while leaving all local profiles, watchlists, and saved files intact.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Final Download Banner (.exe only) -->
+    <!-- Bottom Frosted Download Banner -->
     <section id="download" class="section reveal">
       <div class="container">
         <div class="cta-banner">
-          <div class="cta-banner-left">
-            <span class="sec-eyebrow" data-i18n="dl_tag">Official Windows Build</span>
+          <div class="cta-left">
+            <span class="sec-eyebrow" data-i18n="dl_tag">Windows x64 Official Release</span>
             <h2>Dule-Setup-1.1.0.exe</h2>
-            <p data-i18n="dl_desc">Windows 10 &amp; 11 (64-bit) • Packaged with integrated MPV Engine &amp; Desktop Shortcut.</p>
-            <div class="sha-wrap">
+            <p data-i18n="dl_desc">Integrated MPV Player • Multi-Profile Isolation • Live Subtitles • Desktop Shortcut</p>
+            <div class="sha-row">
               <code>SHA-256: CF3ACB84ABDE5A28AC847679F74C263D4F7E51E4FBE62998BDABD1A4101623E2</code>
               <button id="copy-sha" class="copy-btn" type="button" data-i18n="copy_sha">Copy SHA-256</button>
             </div>
           </div>
 
-          <div class="cta-banner-right">
-            <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-lg btn-primary">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="dl_btn">Download .exe (139.5 MB)</span>
-            </a>
-          </div>
+          <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-lg btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="dl_btn">Download .exe (139.5 MB)</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Movie Preview Lightbox Modal -->
+  <div class="modal-backdrop" id="movie-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
+      <div class="modal-banner" id="modal-banner"></div>
+      <div class="modal-body">
+        <div class="modal-genres" id="modal-genres"></div>
+        <h3 id="modal-title"></h3>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p id="modal-overview"></p>
+        <div class="modal-actions">
+          <a href="https://github.com/n6eg/dule/releases/download/v1.1.0/Dule-Setup-1.1.0.exe" class="btn btn-lg btn-primary" data-i18n="modal_dl">Get Dule (.exe) to Organize &amp; Watch</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -301,7 +329,7 @@
         <img src="assets/avatar.jpg" alt="Dule" />
         <span>Dule Desktop • v1.1.0</span>
       </div>
-      <span>Hosted on GitHub Pages • Windows <code>.exe</code> Installer Only</span>
+      <span>GitHub Pages • Official <code>.exe</code> Installer Only</span>
     </div>
   </footer>
 
